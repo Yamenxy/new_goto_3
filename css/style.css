@@ -995,3 +995,66 @@ body[dir="rtl"] .password-eye { right: unset; left: 15px; }
 @media (max-width: 480px) {
   .dashboard-stats { grid-template-columns: 1fr; }
 }
+
+
+/* =========================================
+   LARGE VIDEO PLAYER - MAXIMUM WIDTH
+   ========================================= */
+
+/* Video player section */
+.video-player-section {
+    display: none;
+    width: 100%;
+}
+
+.video-player-section.active {
+    display: block;
+}
+
+/* Expand the container when the video is active */
+.container:has(.video-player-section.active) {
+    width: 95%;
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Video dimensions */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1500px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    padding-bottom: 0;
+    margin: 0 auto 25px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #000;
+}
+
+/* Make iframe and video fill the wrapper */
+.video-wrapper iframe,
+.video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    border: none;
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+    .container:has(.video-player-section.active) {
+        width: 100%;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .video-wrapper {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 10px;
+    }
+}
