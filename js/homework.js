@@ -224,7 +224,7 @@ async function autoLoadHomework(
       }
 
 
-      updateLanguage();
+      setLanguage(currentLang);
 
       return;
     }
@@ -300,7 +300,7 @@ async function autoLoadHomework(
     }
 
 
-    updateLanguage();
+    setLanguage(currentLang);
   }
 }
 
@@ -803,7 +803,7 @@ function renderHomeworkCards() {
   );
 
 
-  updateLanguage();
+  setLanguage(currentLang);
 }
 
 
@@ -1201,7 +1201,8 @@ async function playPcloud(url, wrapper) {
       : 'https://api.pcloud.com';
 
     const response = await fetch(
-      `${api}/getpublinkdownload?code=${encodeURIComponent(code)}`
+      `${api}/getpublinkdownload?code=${encodeURIComponent(code)}`,
+      { referrerPolicy: 'no-referrer' }
     );
     const data = await response.json();
     if (data.result !== 0) throw new Error(data.error || 'pCloud error');
@@ -1218,7 +1219,11 @@ async function playPcloud(url, wrapper) {
   } catch (error) {
     console.error('pCloud:', error);
     if (wrapper.pcloudRequest === request) {
-      wrapper.innerHTML = '<p>تعذّر تشغيل الفيديو من pCloud، جرّب Drive أو Mega.</p>';
+      const code = encodeURIComponent(new URL(url).searchParams.get('code') || '');
+      const page = new URL(url).hostname.startsWith('e')
+        ? `https://e.pcloud.link/publink/show?code=${code}`
+        : `https://my.pcloud.com/publink/show?code=${code}`;
+      wrapper.innerHTML = `<p>تعذّر تشغيل الفيديو هنا. <a href="${page}" target="_blank" rel="noopener noreferrer">افتحه في pCloud</a></p>`;
     }
   }
 }
