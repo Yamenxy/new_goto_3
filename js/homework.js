@@ -224,7 +224,7 @@ async function autoLoadHomework(
       }
 
 
-      setLanguage(currentLang);
+      updateLanguage();
 
       return;
     }
@@ -300,7 +300,7 @@ async function autoLoadHomework(
     }
 
 
-    setLanguage(currentLang);
+    updateLanguage();
   }
 }
 
@@ -803,7 +803,7 @@ function renderHomeworkCards() {
   );
 
 
-  setLanguage(currentLang);
+  updateLanguage();
 }
 
 
@@ -1107,16 +1107,6 @@ function playVideo(
   }
 
 
-  if (source === 'pcloud') {
-    playPcloud(url, wrapper);
-    return;
-  }
-
-  if (source === 'mega') {
-    // Mega only allows its /embed/ address inside an iframe
-    url = url.replace('mega.nz/file/', 'mega.nz/embed/');
-  }
-
   if (source === 'drive') {
 
     const embedUrl =
@@ -1177,54 +1167,6 @@ function playVideo(
       ></iframe>
 
     `;
-  }
-}
-
-
-// =========================================================
-// PCLOUD: get a direct file link from the API, then use <video>
-// =========================================================
-
-async function playPcloud(url, wrapper) {
-  wrapper.innerHTML = '<p>Loading video...</p>';
-  const request = Symbol();
-  wrapper.pcloudRequest = request;
-
-  try {
-    const link = new URL(url);
-    const code = link.searchParams.get('code');
-    if (!code) throw new Error('No code in pCloud link');
-
-    // e / e1 links are European accounts, u links are US accounts
-    const api = link.hostname.startsWith('e')
-      ? 'https://eapi.pcloud.com'
-      : 'https://api.pcloud.com';
-
-    const response = await fetch(
-      `${api}/getpublinkdownload?code=${encodeURIComponent(code)}`,
-      { referrerPolicy: 'no-referrer' }
-    );
-    const data = await response.json();
-    if (data.result !== 0) throw new Error(data.error || 'pCloud error');
-
-    if (wrapper.pcloudRequest !== request) return;
-
-    const video = document.createElement('video');
-    video.controls = true;
-    video.playsInline = true;
-    video.setAttribute('referrerpolicy', 'no-referrer');
-    video.style.cssText = 'width:100%;aspect-ratio:16/9;border-radius:12px;';
-    video.src = `https://${data.hosts[0]}${data.path}`;
-    wrapper.replaceChildren(video);
-  } catch (error) {
-    console.error('pCloud:', error);
-    if (wrapper.pcloudRequest === request) {
-      const code = encodeURIComponent(new URL(url).searchParams.get('code') || '');
-      const page = new URL(url).hostname.startsWith('e')
-        ? `https://e.pcloud.link/publink/show?code=${code}`
-        : `https://my.pcloud.com/publink/show?code=${code}`;
-      wrapper.innerHTML = `<p>تعذّر تشغيل الفيديو هنا. <a href="${page}" target="_blank" rel="noopener noreferrer">افتحه في pCloud</a></p>`;
-    }
   }
 }
 
