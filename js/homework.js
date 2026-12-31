@@ -969,7 +969,7 @@ function showSourceButtons(
 
         <i class="fas fa-play"></i>
 
-        Mega
+        الشرح
 
       </button>
 
@@ -1019,7 +1019,7 @@ function showSourceButtons(
 
         <i class="fas fa-cloud"></i>
 
-        pCloud
+        الواجب
 
       </button>
 
