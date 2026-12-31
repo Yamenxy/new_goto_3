@@ -963,7 +963,7 @@ function showSourceButtons(
         onclick="playVideo(
           '${escapeAttr(links.mega)}',
           '${escapeAttr(pageName)}',
-          'mega'
+          'الشرح'
         )"
       >
 
@@ -1013,7 +1013,7 @@ function showSourceButtons(
         onclick="playVideo(
           '${escapeAttr(links.pcloud)}',
           '${escapeAttr(pageName)}',
-          'pcloud'
+          'الواجب'
         )"
       >
 
